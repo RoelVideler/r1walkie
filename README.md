@@ -21,20 +21,23 @@ integrated R1 firmware is a device you can't use for anything else).
 ## Status
 
 **Planning — scaffold.** The base (r1base) is feature-complete for networking, remote access and
-updates; appliance work starts after base hardening (time sync, service supervision, persistent
-logging — tracked in r1base's docs). Research in flight: an inventory of r1metal's hardware
-interface layer (audio / display / LED / input / UI) to map what's reusable. Note we already boot
-r1metal's 4.19.191 kernel, so most hardware drivers should already be present — the work is
-userspace init + config, not driver porting.
+updates. The r1metal interface inventory has landed —
+[docs/research/r1metal-interface-inventory.md](docs/research/r1metal-interface-inventory.md) —
+and it de-risks the whole appliance: we already boot r1metal's 4.19.191 kernel, and the sound
+card (`mt-snd-card`, `pcmC0D0p`/`pcmC0D1c`) registers on our ramdisk as-is, so the audio path
+is userspace work only. Audio there is raw ALSA ioctl (no library), the side button is natively
+PTT (KEY_POWER, hold ≥382 ms to record), and there is **no light bar** — status feedback means
+backlight or the (built but unused) flash LED. Remaining base hardening tracked in r1base:
+service supervision, persistent logging (time sync has landed in-tree).
 
 ## Roadmap (draft)
 
 1. **Audio I/O bring-up** — ALSA mic capture + speaker playback on MT6765
 2. **PTT button → evdev** — hold-to-talk semantics
-3. **LED status feedback** — light-bar state machine
+3. **Status feedback** — backlight / flash-LED state machine (the R1 has no light bar)
 4. **Display init + simple UI** — UX reference: r1metal's interface (simple, clean, great keyboard)
 5. **Voice pipeline R1 ↔ Hermes** — streaming protocol over tailnet, latency budget, local-first
-6. Base hardening the appliance depends on (from r1base's backlog): time sync, supervision, logging
+6. Base hardening the appliance depends on (from r1base's backlog): service supervision, persistent logging
 
 ## Relationship to r1metal
 
