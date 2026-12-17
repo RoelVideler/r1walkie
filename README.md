@@ -28,10 +28,11 @@ numbers.
 | Version | What | State |
 |---|---|---|
 | **0.1** | **Debug screen** — 12-line live telemetry UI at 5 Hz (battery V/mA, memory, CPU, mic level, accelerometer, gyroscope, button count + vibration feedback, WiFi/SSID, tailnet, SSH, uptime) | **Live on the device.** Code temporarily hosted in r1base's boot image (a base-side debug channel that works without the appliance); ownership moves here when the appliance takes over the UI |
+| **0.2** | **Screen power policy** — backlight dims after 3 min idle (level configurable), blanks after 10 min; any button/wheel/touch wakes within ~200 ms; thresholds live-editable in /data/r1distro/power.conf; blanking pauses telemetry rendering (standby = zero spawns) while keeping the wake path alive | **Live on the device** (ships in R1Base v4.12 as a base-side debug-channel feature) |
 
 ## Status
 
-**v0.1 (debug screen) live; appliance planning — scaffold.** The base (r1base) is
+**v0.1 (debug screen) + v0.2 (screen power policy) live; appliance planning — scaffold.** The base (r1base) is
 feature-complete for networking, remote access and updates. The r1metal interface inventory
 has landed — [docs/research/r1metal-interface-inventory.md](docs/research/r1metal-interface-inventory.md)
 — and it de-risks the whole appliance: we already boot r1metal's 4.19.191 kernel, and the
